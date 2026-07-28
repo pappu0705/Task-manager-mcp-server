@@ -453,6 +453,22 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
   );
 });
 
+import http from "http";
+
+// ── HEALTH CHECK SERVER ──────────────────────────────────
+// Railway needs an HTTP port to confirm your service is alive
+// This tiny server just says "OK" when Railway checks it
+const PORT = process.env.PORT || 3000;
+
+http.createServer((req, res) => {
+  res.writeHead(200);
+  res.end("Task Manager MCP Server is running!");
+}).listen(PORT, () => {
+  console.error(`Health check server listening on port ${PORT}`);
+});
+
+
+
 // ─────────────────────────────────────────────
 // 8. START THE SERVER
 // ─────────────────────────────────────────────
